@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Job Seeker Dashboard</h2>
+<h3>Your Applications</h3>
+<ul>
+    {% for app in applications %}
+    <li>
+        <strong>{{ app.job.title }}</strong> - {{ app.job.location }}
+        <p>Applied on: {{ app.applied_at|date:"M d, Y" }}</p>
+        <p>Shortlisted: {{ app.shortlisted }}</p>
+        {% if app.interview_date %}<p>Interview: {{ app.interview_date }}</p>{% endif %}
+    </li>
+    {% empty %}
+    <li>You have not applied for any jobs yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Schedule Interview for {{ application.seeker.user.username }}</h2>
+<form method="post">
+    {% csrf_token %}
+    <label>Interview Date & Time</label>
+    <input type="datetime-local" name="interview_date" required>
+    <button type="submit">Schedule</button>
+</form>
+{% endblock %}

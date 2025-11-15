@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f9;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 a {
+            color: white;
+            text-decoration: none;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #f39c12;
+        }
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+        a.button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background-color: #2980b9;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a.button:hover {
+            background-color: #3498db;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1><a href="/">JobPortal</a></h1>
+    <nav>
+        <a href="/">Home</a>
+        {% if user.is_authenticated %}
+            {% if user.jobseekerprofile %}
+                <a href="/jobseeker/dashboard/">Dashboard</a>
+            {% elif user.employerprofile %}
+                <a href="/employer/dashboard/">Dashboard</a>
+            {% endif %}
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+            <a href="/register/seeker/">Seeker Register</a>
+            <a href="/register/employer/">Employer Register</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

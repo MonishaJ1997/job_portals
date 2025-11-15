@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.dashboard-container {
+    padding: 20px;
+}
+
+.button-main {
+    background: #27ae60;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 15px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+.button-main:hover {
+    background: #1e874b;
+}
+
+.job-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.job-card h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #2c3e50;
+}
+
+.job-card p {
+    color: #444;
+    margin: 8px 0;
+}
+
+.applications-box {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.applicant-item {
+    padding: 6px;
+    background: #fff;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.action-btn {
+    background: #3498db;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-right: 10px;
+    font-size: 14px;
+}
+.action-btn:hover { background: #217dbb; }
+
+.shortlist-btn {
+    background: #e67e22;
+}
+.shortlist-btn:hover {
+    background: #bf6516;
+}
+</style>
+
+<div class="dashboard-container">
+    <h2>Employer Dashboard</h2>
+
+    <a class="button-main" href="/post-job/">+ Post New Job</a>
+
+    <h3>Your Jobs</h3>
+
+    {% for job in jobs %}
+    <div class="job-card">
+        <h3>{{ job.title }} - {{ job.location }}</h3>
+        <p>{{ job.description|truncatewords:20 }}</p>
+
+        <h4>Applications:</h4>
+        <div class="applications-box">
+            {% for app in job.applications.all %}
+            <div class="applicant-item">
+                <strong>{{ app.seeker.user.username }}</strong>
+                <br>
+
+                {% if not app.shortlisted %}
+                <a class="action-btn shortlist-btn" href="/shortlist/{{ app.id }}/">Shortlist</a>
+                {% endif %}
+
+                <a class="action-btn" href="/schedule/{{ app.id }}/">Schedule Interview</a>
+            </div>
+            {% empty %}
+            <p>No applications yet.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+    {% empty %}
+    <p>No jobs posted yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

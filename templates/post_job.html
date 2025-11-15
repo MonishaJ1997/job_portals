@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.job-form-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+.job-form-container h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #444;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #cfcfcf;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.2s;
+    background: #fefefe;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #2980b9;
+    background: white;
+    box-shadow: 0 0 4px rgba(41,128,185,0.3);
+    outline: none;
+}
+
+textarea {
+    min-height: 120px;
+}
+
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: #2980b9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1f6390;
+}
+</style>
+
+<div class="job-form-container">
+    <h2>Post a Job</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <label>{{ field.label }}</label>
+            {{ field }}
+        {% endfor %}
+
+        <button type="submit">Post Job</button>
+    </form>
+</div>
+
+{% endblock %}
